@@ -1,0 +1,26 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: hello-world
+  title: Hello World (CLI)
+  description: Template de exemplo que só escreve um log.
+spec:
+  owner: user:guest
+  type: service
+  parameters:
+    - title: Dados
+      required: [name]
+      properties:
+        name:
+          title: Seu nome
+          type: string
+  steps:
+    - id: oi
+      name: Dizer oi
+      action: debug:log
+      input:
+        message: "Olá, {{ parameters.name }}! Funcionou :)"
+  output:
+    text:
+      - title: Resultado
+        text: "Rodou com sucesso para {{ parameters.name }}."
